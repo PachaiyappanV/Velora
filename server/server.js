@@ -30,21 +30,12 @@ const allowedOrigins = [
   "https://velora-admin-panel.vercel.app",
   "https://velora-two.vercel.app",
 ];
-
 app.use(
   cors({
-    origin: function (origin, callback) {
-      // If there is no origin (like for same-origin requests), allow it
-      if (!origin) return callback(null, true);
-
-      // Check if the incoming request's origin is in the allowed origins array
-      if (allowedOrigins.indexOf(origin) !== -1) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
-    credentials: true, // This is necessary to allow cookies
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   })
 );
 
